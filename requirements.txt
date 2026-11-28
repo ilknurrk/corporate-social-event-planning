@@ -1,0 +1,6 @@
+pandas>=1.5
+numpy>=1.23
+openpyxl>=3.0
+scipy>=1.9
+# Yalnızca model/gurobi_milp.py için (lisans gerektirir):
+# gurobipy>=11.0

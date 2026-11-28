@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+~$*
+data/
+ablasyon_sonuclari/
+taguchi_sonuclari/
+deney384_sonuclari/
+/Normalizasyon_Analitik_Sinirlar_Set_1_384.xlsx
