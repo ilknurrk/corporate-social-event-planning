@@ -30,6 +30,8 @@ Kurumsal sosyal etkinlik planlama probleminde bir kurum, sınırlı bir bütçey
 | `ablasyon.py` | Ablasyon çalışması (16 problem × 10 tohum) |
 | `taguchi.py` | Taguchi L9 parametre ayarı (16 problem × 10 tohum) |
 | `deney_384.py` | Ana karşılaştırma (384 problem × 30 tohum × 2 yöntem) |
+| `duyarlilik.py` | Duyarlılık analizi (amaç ağırlıkları, bütçe, geçmiş puanlar, asgari katılım oranı) |
+| `csep_cekirdek_duyarlilik.py` | Duyarlılık analizi için çekirdek kopyası (α ve amaç ağırlıkları ayarlanabilir) |
 | `Normalizasyon_Analitik_Sinirlar_Set_1_384.xlsx` | Normalizasyon sınırları (betiklerin kullandığı dosya) |
 
 ## Kurulum
@@ -52,6 +54,7 @@ Tüm dosyalar aynı klasörde bulunmalıdır; komutlar deponun ana klasöründen
 4. **Ablasyon çalışması:** `python ablasyon.py`
 5. **Parametre ayarı:** `python taguchi.py`
 6. **Ana karşılaştırma:** `python deney_384.py`
+7. **Duyarlılık analizi:** `python duyarlilik.py`
 
 Meta-sezgisel betikler önce `HIZLI_TEST = True` ile kısa bir denemeyle çalıştırılabilir. Koşular paralel yürütülür (`ISCI_SAYISI`), sonuçlar her koşudan sonra kaydedilir ve yarıda kalan bir deney yeniden başlatıldığında tamamlanmış koşular atlanır. Her koşu sabit bir tohumla başlatıldığından sonuçlar birebir yeniden üretilebilir.
 
@@ -72,6 +75,16 @@ Operatör seçimi ablasyon çalışmasıyla, parametre değerleri Taguchi deney 
 | `normalizasyon_sinirlari_384.csv` | Amaçların analitik alt ve üst sınırları |
 | `ablasyon_ham.csv` | Ablasyon çalışmasının ham sonuçları |
 | `taguchi_ham.csv` | Taguchi deneylerinin ham sonuçları |
+| `deney384_ham.csv` | Ana karşılaştırmanın ham sonuçları (23 040 koşu) |
+| `duyarlilik_ham.csv` | Duyarlılık analizinin ham sonuçları (15 senaryo, 1200 koşu) |
+
+## Başlıca sonuçlar
+
+- Gurobi, 384 problemin 274’ünü bir saat içinde %1 optimallik aralığında çözmüş, 110 problemde süre sınırına ulaşmıştır. Zorluğu en çok planlama ufku belirlemektedir.
+- ALNS, Gurobi’nin çözümünün ortalama %1,79, MA %2,20 gerisinde kalmıştır. Gurobi’nin %1 aralığa ulaştığı problemlerde ALNS’nin medyan farkı %0,19’dur.
+- Ortalama çözüm süresi ALNS’de 27,4, MA’da 24,0 saniye, Gurobi’de 1307 saniyedir.
+- ALNS, MA’dan istatistiksel olarak anlamlı ölçüde daha iyi ve daha tutarlıdır (Wilcoxon, p < 0,001).
+- Duyarlılık analizine göre adalet amacı tamamen çıkarıldığında toplam katılım ve memnuniyet %1,5’ten az artarken en düşük kümülatif puan yirmi kattan fazla düşmektedir.
 
 ## Deney ortamı
 
