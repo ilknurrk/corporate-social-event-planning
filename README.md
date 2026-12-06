@@ -90,7 +90,7 @@ Kodda ve ham sonuç dosyalarında operatörler İngilizce adlarıyla geçer: `Ra
 
 ## Atıf
 
-Kuru, İ. R. (2026). *Kurumsal sosyal etkinlik planlaması: Katılımı ve adaleti maksimize etmeye yönelik bir optimizasyon çerçevesi* [Yüksek lisans tezi]. Eskişehir Teknik Üniversitesi.
+Kuru, İ. R. (2027). *Kurumsal sosyal etkinlik planlaması: Katılımı ve adaleti maksimize etmeye yönelik bir optimizasyon çerçevesi* [Yüksek lisans tezi]. Eskişehir Teknik Üniversitesi.
 
 ## Lisans
 
