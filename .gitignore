@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+~$*
+data/
+ablasyon_sonuclari/
+taguchi_sonuclari/
+deney384_sonuclari/
