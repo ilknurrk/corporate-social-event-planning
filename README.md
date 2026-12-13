@@ -48,7 +48,7 @@ pip install -r requirements.txt
 
 Tüm dosyalar aynı klasörde bulunmalıdır; komutlar deponun ana klasöründen çalıştırılır.
 
-1. **Test problemleri:** `python veri_uret.py` komutu 384 problemi `data/raw/` klasörüne üretir. Her problem kendi set numarasıyla tohumlandığından tezde kullanılan problemler birebir yeniden elde edilir.
+1. **Test problemleri:** `python veri_uret.py` komutu 384 problemi `data/raw/` klasörüne üretir. Her problem kendi set numarasıyla tohumlandığından tezde kullanılan problemler birebir yeniden elde edilir. Tezde kullanılan 384 problem, Releases bölümünde test_problemleri_384.zip olarak hazır da bulunmaktadır.
 2. **Normalizasyon sınırları:** `python csep_normalize.py` komutu `Normalizasyon_Analitik_Sinirlar_Set_1_384.xlsx` dosyasını üretir. Aynı dosya depoda hazır olarak da bulunmaktadır.
 3. **Matematiksel model:** `python gurobi_milp.py`
 4. **Ablasyon çalışması:** `python ablasyon.py`
