@@ -34,7 +34,7 @@ import csep_cekirdek as K
 # AYARLAR — ablasyon sonucuna göre doldurulacak üç satır
 # ============================================================
 ALNS_YIKIM = ("Random", "Worst")                 # ablasyonda seçilen yıkım operatörleri (Bölüm 5.4)
-ALNS_ONARIM = ("Dantzig", "Random")              # ablasyonda seçilen onarım operatörleri (Bölüm 5.4)
+ALNS_ONARIM = ("BenefitCost", "Random")              # ablasyonda seçilen onarım operatörleri (Bölüm 5.4)
 MA_YEREL_ARAMA = "swap"                          # ablasyonda seçilen yerel arama (Bölüm 5.4)
 
 SETLER = [1, 35, 65, 93, 104, 126, 166, 182, 210, 236, 242, 274, 311, 325, 345, 365]

@@ -20,7 +20,7 @@ import pandas as pd
 from pathlib import Path
 import csep_cekirdek_duyarlilik as K
 
-ALNS_PARAM = dict(yikim=("Random", "Worst"), onarim=("Dantzig", "Random"), n_iter=800, k_destroy=3, t_init=0.05)
+ALNS_PARAM = dict(yikim=("Random", "Worst"), onarim=("BenefitCost", "Random"), n_iter=800, k_destroy=3, t_init=0.05)
 SETLER = [1, 35, 65, 93, 104, 126, 166, 182, 210, 236, 242, 274, 311, 325, 345, 365]
 TOHUMLAR = [42, 123, 456, 789, 1000]
 ISCI_SAYISI = 5
@@ -32,7 +32,7 @@ SONUC_KLASORU = "duyarlilik_sonuclari"
 SENARYOLAR = [("Temel", "Temel", {})]
 SENARYOLAR += [("Ağırlık", ad, {"weights": w}) for ad, w in [("Katılım ağırlıklı (0,6/0,2/0,2)", (0.6, 0.2, 0.2)),
                ("Memnuniyet ağırlıklı (0,2/0,6/0,2)", (0.2, 0.6, 0.2)), ("Adalet ağırlıklı (0,2/0,2/0,6)", (0.2, 0.2, 0.6)),
-               ("Adaletsiz (0,5/0,5/0)", (0.5, 0.5, 0.0))]]
+               ("Adalet amacı olmayan (0,5/0,5/0)", (0.5, 0.5, 0.0))]]
 SENARYOLAR += [("Bütçe", f"ρ = {r}", {"rho": r}) for r in (0.3, 0.5, 0.7, 0.9)]
 SENARYOLAR += [("Geçmiş puan", f"s = {s}", {"h_olcek": s}) for s in (0, 0.5, 2)]
 SENARYOLAR += [("Asgari katılım", f"α = {a}", {"alpha": a}) for a in (0.1, 0.3, 0.4)]
@@ -128,9 +128,10 @@ def rapor(ham_csv, cikti):
     deg = []
     for (g, s), x in ham.groupby(["Grup", "Senaryo"], sort=False):
         m = x.groupby("Set No")[["f1", "f2", "f3", "Etkinlik"]].mean()
-        r = ((m - temel.loc[m.index]) / temel.loc[m.index].replace(0, float("nan")) * 100).mean()
-        deg.append({"Grup": g, "Senaryo": s, **{f"{k} değişimi %": round(r[k], 2) for k in ["f1", "f2", "f3", "Etkinlik"]},
-                    "f3 − temel (puan)": round((m.f3 - temel.loc[m.index].f3).mean(), 2)})
+        mt, mm = temel.loc[m.index].mean(), m.mean()
+        r = (mm - mt) / mt.replace(0, float("nan")) * 100
+        deg.append({"Grup": g, "Senaryo": s, **{f"{k} değişimi %": round(r[k], 1) for k in ["f1", "f2", "f3", "Etkinlik"]},
+                    "f3 − temel (puan)": round(mm.f3 - mt.f3, 2)})
     with pd.ExcelWriter(cikti, engine="openpyxl") as w:
         oz.round(3).to_excel(w, sheet_name="Ozet", index=False)
         pd.DataFrame(deg).to_excel(w, sheet_name="Temele_Gore_Degisim", index=False)

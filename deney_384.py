@@ -4,7 +4,7 @@ deney_384.py — CSEP ana karşılaştırma deneyi (384 problem x 30 tohum x 2 y
 ================================================================================
 Yöntemler (ablasyon ve Taguchi sonrası kesin yapılandırmalar):
   MA   : takas (swap) yerel araması | μ = 100, G = 15, Pc = 0.80, Pm = 0.10
-  ALNS : yıkım {Random, Worst}, onarım {Dantzig, Random} | n = 800, k = 3, θ0 = 0.05
+  ALNS : yıkım {Random, Worst}, onarım {BenefitCost, Random} | n = 800, k = 3, θ0 = 0.05
 Toplam 384 x 30 x 2 = 23 040 koşu.
 
 Koşu sırası: tohumlar 5'erli bloklara ayrılır; her blokta 384 problemin tamamı çözülür.
@@ -34,7 +34,7 @@ import csep_cekirdek as K
 # AYARLAR
 # ============================================================
 MA_PARAM = dict(pop_size=100, generations=15, crossover_rate=0.80, mutation_rate=0.10, yerel_arama="swap")
-ALNS_PARAM = dict(yikim=("Random", "Worst"), onarim=("Dantzig", "Random"), n_iter=800, k_destroy=3, t_init=0.05)
+ALNS_PARAM = dict(yikim=("Random", "Worst"), onarim=("BenefitCost", "Random"), n_iter=800, k_destroy=3, t_init=0.05)
 
 SETLER = list(range(1, 385))
 TOHUMLAR = [42, 123, 456, 789, 1000, 1111, 2222, 3333, 4444, 5555,

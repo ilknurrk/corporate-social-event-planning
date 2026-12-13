@@ -6,7 +6,7 @@ Amaç: Her bileşenin çözüm kalitesine katkısını ve süre maliyetini ölç
 
 ALNS (6 varyant): tam sürüm ve her seferinde bir operatörün çıkarıldığı 5 sürüm.
   Yıkım operatörleri : Random, Worst
-  Onarım operatörleri: Dantzig, Greedy, Random
+  Onarım operatörleri: BenefitCost, Greedy, Random
 MA (4 varyant): GA (yerel aramasız), MA-First, MA-Best, MA-Swap.
 
 L16 ortogonal dizisiyle seçilen 16 set x 10 tohum x 10 varyant = 1600 koşu.
@@ -51,14 +51,14 @@ MA_PARAM = dict(pop_size=100, generations=15, crossover_rate=0.90, mutation_rate
 ALNS_PARAM = dict(n_iter=800, k_destroy=5, t_init=0.05)
 
 TAM_YIKIM = ("Random", "Worst")
-TAM_ONARIM = ("Dantzig", "Greedy", "Random")
+TAM_ONARIM = ("BenefitCost", "Greedy", "Random")
 ALNS_VARYANT = {
     "ALNS-Tam":            (TAM_YIKIM, TAM_ONARIM),
     "ALNS -Random yıkım":  (("Worst",), TAM_ONARIM),
     "ALNS -Worst yıkım":   (("Random",), TAM_ONARIM),
-    "ALNS -Dantzig onarım": (TAM_YIKIM, ("Greedy", "Random")),
-    "ALNS -Greedy onarım": (TAM_YIKIM, ("Dantzig", "Random")),
-    "ALNS -Random onarım": (TAM_YIKIM, ("Dantzig", "Greedy")),
+    "ALNS -BenefitCost onarım": (TAM_YIKIM, ("Greedy", "Random")),
+    "ALNS -Greedy onarım": (TAM_YIKIM, ("BenefitCost", "Random")),
+    "ALNS -Random onarım": (TAM_YIKIM, ("BenefitCost", "Greedy")),
 }
 MA_VARYANT = {"GA": None, "MA-First": "first", "MA-Best": "best", "MA-Swap": "swap"}
 

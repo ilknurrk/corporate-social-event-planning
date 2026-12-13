@@ -67,7 +67,7 @@ Meta-sezgisel betikler önce `HIZLI_TEST = True` ile kısa bir denemeyle çalı�
 
 Operatör seçimi ablasyon çalışmasıyla, parametre değerleri Taguchi deney tasarımıyla belirlenmiştir.
 
-Kodda ve ham sonuç dosyalarında operatörler İngilizce adlarıyla geçer: `Random` = rastgele, `Worst` = en kötü, `Greedy` = açgözlü, `Dantzig` = fayda/maliyet onarımı.
+Kodda ve ham sonuç dosyalarında operatörler İngilizce adlarıyla geçer: `Random` = rastgele, `Worst` = en kötü, `Greedy` = açgözlü, `BenefitCost` = fayda/maliyet onarımı.
 
 ## Sonuç dosyaları
 
@@ -86,7 +86,7 @@ Kodda ve ham sonuç dosyalarında operatörler İngilizce adlarıyla geçer: `Ra
 - ALNS, Gurobi’nin çözümünün ortalama %1,82, MA %2,22 gerisinde kalmıştır. Gurobi’nin optimal çözdüğü problemlerde iki yöntemin de medyan farkı %0,08’dir. Gurobi’nin süre sınırına takıldığı problemlerin 13’ünde ALNS, Gurobi’nin bir saatte bulduğu çözümü geçmiştir.
 - Ortalama çözüm süresi ALNS’de 27,4, MA’da 24,0 saniye, Gurobi’de 2078 saniyedir.
 - ALNS, MA’dan daha iyi ve daha tutarlı sonuçlar vermiştir: 384 problemin 198’inde daha iyi, 96’sında daha kötü sonuç vermiş, 90’ında iki yöntem aynı sonuca ulaşmıştır. Aynı problemdeki 30 koşunun standart sapması ALNS’de ortalama 0,0036, MA’da 0,0056’dır.
-- Duyarlılık analizine göre eşit ağırlıklı modelde adalet amacı, toplam katılım ve memnuniyette %1,5’ten daha az kayba yol açmakta, buna karşılık en düşük puanlı çalışanın kümülatif puanını ortalama 0,32’den 6,94’e çıkarmaktadır.
+- Duyarlılık analizine göre eşit ağırlıklı modelde adalet amacı, toplam katılım ve memnuniyette %1,5’ten daha az kayba yol açmakta, buna karşılık en düşük puanlı çalışanın kümülatif puanını ortalama 0,20’den 4,34’e çıkarmaktadır.
 
 ## Atıf
 

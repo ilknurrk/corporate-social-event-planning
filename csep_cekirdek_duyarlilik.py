@@ -8,7 +8,7 @@ csep_cekirdek.py — CSEP sezgisel çözüm çekirdeği
 Tüm deney betiklerinin (ablasyon, Taguchi, karşılaştırma) ortak kullandığı kod:
   - Veri okuma ve normalizasyon sınırları
   - Çözüm temsili: T uzunluğunda takvim vektörü (her gün için etkinlik ya da 0)
-  - Başlangıç çözümü: Dantzig sezgiseli ve rastgele geçerli takvim
+  - Başlangıç çözümü: fayda/maliyet oranına dayalı açgözlü sezgisel ve rastgele geçerli takvim
   - Katılımcı atama prosedürü (kod çözücü): takvimden kişi atamasına ve amaç değerine
   - Memetik algoritma (GA + isteğe bağlı yerel arama: first / best / swap)
   - ALNS (operatör havuzu parametrik)
@@ -400,7 +400,7 @@ def _destroy_worst(chrom, data, k):
     return d
 
 
-def _repair_dantzig(chrom, data):
+def _repair_benefit_cost(chrom, data):
     r          = list(chrom)
     I, J, T    = data["I"], data["J"], data["T"]
     c, p, d, b = data["c"], data["p"], data["d"], data["b"]
@@ -531,10 +531,10 @@ def run_ma(data, bounds, pop_size=100, generations=15, crossover_rate=0.80, muta
 
 
 YIKIM = {"Random": _destroy_random, "Worst": _destroy_worst}
-ONARIM = {"Dantzig": _repair_dantzig, "Greedy": repair_greedy, "Random": _repair_random}
+ONARIM = {"BenefitCost": _repair_benefit_cost, "Greedy": repair_greedy, "Random": _repair_random}
 
 
-def run_alns(data, bounds, yikim=("Random", "Worst"), onarim=("Dantzig", "Random"),
+def run_alns(data, bounds, yikim=("Random", "Worst"), onarim=("BenefitCost", "Random"),
              n_iter=800, k_destroy=5, t_init=0.10, cooling=0.995,
              sigma1=3.0, sigma2=2.0, sigma3=1.0, decay=0.80, baslangic_chrom=None):
     """
